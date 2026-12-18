@@ -3,79 +3,153 @@
   "type": "device",
   "name": "Vattenfall",
   "description": {
-    "en": "Contrats spot suédois",
-    "fr": "Intégration Vattenfall / Fortum / E.ON Sverige pour Gladys Assistant.",
-    "de": "Vattenfall / Fortum / E.ON Sverige-Integration für Gladys Assistant.",
-    "es": "Integración de Vattenfall / Fortum / E.ON Sverige para Gladys Assistant."
+    "en": "Swedish spot electricity prices for Vattenfall, Fortum and E.ON contracts",
+    "fr": "Prix spot de l'électricité en Suède pour contrats Vattenfall, Fortum et E.ON",
+    "de": "Schwedische Strom-Spotpreise für Verträge von Vattenfall, Fortum und E.ON",
+    "es": "Precios spot de la electricidad en Suecia para contratos Vattenfall, Fortum y E.ON"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-vattenfall-fortum-e-on-sverige:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-vattenfall-fortum-e-on-sverige/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the public Nord Pool day-ahead prices that Swedish spot contracts follow. No account, no API key. Pick your bidding area (shown on your electricity bill).",
+        "fr": "Lit les prix publics Nord Pool du lendemain sur lesquels s'indexent les contrats spot suédois. Pas de compte ni de clé d'API. Choisissez votre zone d'enchères (indiquée sur votre facture).",
+        "de": "Liest die öffentlichen Nord-Pool-Day-Ahead-Preise, an die schwedische Spotverträge gekoppelt sind. Kein Konto, kein API-Schlüssel. Wählen Sie Ihr Preisgebiet (steht auf Ihrer Rechnung).",
+        "es": "Lee los precios públicos Nord Pool del día siguiente a los que se indexan los contratos spot suecos. Sin cuenta ni clave de API. Elija su zona de precios (figura en su factura)."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.elprisetjustnu.se/elpris-api",
+          "label": {
+            "en": "Price provider (elprisetjustnu.se)",
+            "fr": "Fournisseur des prix (elprisetjustnu.se)",
+            "de": "Preisanbieter (elprisetjustnu.se)",
+            "es": "Proveedor de precios (elprisetjustnu.se)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "area",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
+      "label": {
+        "en": "Bidding area",
+        "fr": "Zone d'enchères",
+        "de": "Preisgebiet",
+        "es": "Zona de precios"
+      },
+      "description": {
+        "en": "Swedish electricity area, SE1 to SE4.",
+        "fr": "Zone d'électricité suédoise, de SE1 à SE4.",
+        "de": "Schwedisches Stromgebiet, SE1 bis SE4.",
+        "es": "Zona eléctrica sueca, de SE1 a SE4."
+      },
+      "required": true,
+      "default": "SE3",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "SE1",
+          "label": {
+            "en": "SE1 – Luleå (north)",
+            "fr": "SE1 – Luleå (nord)",
+            "de": "SE1 – Luleå (Norden)",
+            "es": "SE1 – Luleå (norte)"
+          }
+        },
+        {
+          "value": "SE2",
+          "label": {
+            "en": "SE2 – Sundsvall (north-central)",
+            "fr": "SE2 – Sundsvall (centre-nord)",
+            "de": "SE2 – Sundsvall (Nordmitte)",
+            "es": "SE2 – Sundsvall (centro-norte)"
+          }
+        },
+        {
+          "value": "SE3",
+          "label": {
+            "en": "SE3 – Stockholm (south-central)",
+            "fr": "SE3 – Stockholm (centre-sud)",
+            "de": "SE3 – Stockholm (Südmitte)",
+            "es": "SE3 – Estocolmo (centro-sur)"
+          }
+        },
+        {
+          "value": "SE4",
+          "label": {
+            "en": "SE4 – Malmö (south)",
+            "fr": "SE4 – Malmö (sud)",
+            "de": "SE4 – Malmö (Süden)",
+            "es": "SE4 – Malmö (sur)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "currency",
+      "type": "select",
+      "label": {
+        "en": "Currency",
+        "fr": "Devise",
+        "de": "Währung",
+        "es": "Moneda"
+      },
+      "required": false,
+      "default": "SEK",
+      "options": [
+        {
+          "value": "SEK",
+          "label": {
+            "en": "Swedish krona (SEK)",
+            "fr": "Couronne suédoise (SEK)",
+            "de": "Schwedische Krone (SEK)",
+            "es": "Corona sueca (SEK)"
+          }
+        },
+        {
+          "value": "EUR",
+          "label": {
+            "en": "Euro (EUR)",
+            "fr": "Euro (EUR)",
+            "de": "Euro (EUR)",
+            "es": "Euro (EUR)"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often prices are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des prix, en secondes (une minute minimum).",
+        "de": "Wie oft die Preise gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los precios, en segundos (mínimo un minuto)."
+      },
+      "placeholder": {
+        "en": "e.g. 300",
+        "fr": "ex. 300",
+        "de": "z. B. 300",
+        "es": "p. ej. 300"
       },
       "required": false,
       "default": 300,
@@ -85,95 +159,334 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the price provider",
+        "fr": "Tester le fournisseur de prix",
+        "de": "Preisanbieter testen",
+        "es": "Probar el proveedor de precios"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "price_changed",
+      "label": {
+        "en": "Spot price changed",
+        "fr": "Prix spot modifié",
+        "de": "Spotpreis geändert",
+        "es": "Precio spot modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new price period started (every 15 minutes or every hour).",
+        "fr": "Une nouvelle période de prix commence (toutes les 15 minutes ou toutes les heures).",
+        "de": "Ein neuer Preiszeitraum beginnt (alle 15 Minuten oder jede Stunde).",
+        "es": "Comienza un nuevo periodo de precio (cada 15 minutos o cada hora)."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "area",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Bidding area",
+            "fr": "Zone d'enchères",
+            "de": "Preisgebiet",
+            "es": "Zona de precios"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "SE1",
+              "label": {
+                "en": "SE1 – Luleå (north)",
+                "fr": "SE1 – Luleå (nord)",
+                "de": "SE1 – Luleå (Norden)",
+                "es": "SE1 – Luleå (norte)"
+              }
+            },
+            {
+              "value": "SE2",
+              "label": {
+                "en": "SE2 – Sundsvall (north-central)",
+                "fr": "SE2 – Sundsvall (centre-nord)",
+                "de": "SE2 – Sundsvall (Nordmitte)",
+                "es": "SE2 – Sundsvall (centro-norte)"
+              }
+            },
+            {
+              "value": "SE3",
+              "label": {
+                "en": "SE3 – Stockholm (south-central)",
+                "fr": "SE3 – Stockholm (centre-sud)",
+                "de": "SE3 – Stockholm (Südmitte)",
+                "es": "SE3 – Estocolmo (centro-sur)"
+              }
+            },
+            {
+              "value": "SE4",
+              "label": {
+                "en": "SE4 – Malmö (south)",
+                "fr": "SE4 – Malmö (sud)",
+                "de": "SE4 – Malmö (Süden)",
+                "es": "SE4 – Malmö (sur)"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Current price",
+            "fr": "Prix actuel",
+            "de": "Aktueller Preis",
+            "es": "Precio actual"
+          }
+        },
+        {
+          "key": "average",
+          "type": "number",
+          "label": {
+            "en": "Average price today",
+            "fr": "Prix moyen du jour",
+            "de": "Tagesdurchschnittspreis",
+            "es": "Precio medio de hoy"
+          }
+        }
+      ]
+    },
+    {
+      "key": "cheapest_period_started",
+      "label": {
+        "en": "Cheapest period of the day started",
+        "fr": "Période la moins chère du jour commencée",
+        "de": "Günstigster Zeitraum des Tages begonnen",
+        "es": "Comienza el periodo más barato del día"
+      },
+      "description": {
+        "en": "The lowest-priced period of today just started.",
+        "fr": "La période au prix le plus bas de la journée vient de commencer.",
+        "de": "Der Zeitraum mit dem niedrigsten Preis des Tages hat gerade begonnen.",
+        "es": "Acaba de comenzar el periodo con el precio más bajo del día."
+      },
+      "fields": [
+        {
+          "key": "area",
+          "type": "select",
+          "label": {
+            "en": "Bidding area",
+            "fr": "Zone d'enchères",
+            "de": "Preisgebiet",
+            "es": "Zona de precios"
+          },
+          "options": [
+            {
+              "value": "SE1",
+              "label": {
+                "en": "SE1 – Luleå (north)",
+                "fr": "SE1 – Luleå (nord)",
+                "de": "SE1 – Luleå (Norden)",
+                "es": "SE1 – Luleå (norte)"
+              }
+            },
+            {
+              "value": "SE2",
+              "label": {
+                "en": "SE2 – Sundsvall (north-central)",
+                "fr": "SE2 – Sundsvall (centre-nord)",
+                "de": "SE2 – Sundsvall (Nordmitte)",
+                "es": "SE2 – Sundsvall (centro-norte)"
+              }
+            },
+            {
+              "value": "SE3",
+              "label": {
+                "en": "SE3 – Stockholm (south-central)",
+                "fr": "SE3 – Stockholm (centre-sud)",
+                "de": "SE3 – Stockholm (Südmitte)",
+                "es": "SE3 – Estocolmo (centro-sur)"
+              }
+            },
+            {
+              "value": "SE4",
+              "label": {
+                "en": "SE4 – Malmö (south)",
+                "fr": "SE4 – Malmö (sud)",
+                "de": "SE4 – Malmö (Süden)",
+                "es": "SE4 – Malmö (sur)"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Current price",
+            "fr": "Prix actuel",
+            "de": "Aktueller Preis",
+            "es": "Precio actual"
+          }
+        },
+        {
+          "key": "average",
+          "type": "number",
+          "label": {
+            "en": "Average price today",
+            "fr": "Prix moyen du jour",
+            "de": "Tagesdurchschnittspreis",
+            "es": "Precio medio de hoy"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh spot prices",
+        "fr": "Actualiser les prix spot",
+        "de": "Spotpreise aktualisieren",
+        "es": "Actualizar precios spot"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Reads the prices again and returns the current price.",
+        "fr": "Relit les prix et renvoie le prix actuel.",
+        "de": "Liest die Preise erneut und liefert den aktuellen Preis.",
+        "es": "Vuelve a leer los precios y devuelve el precio actual."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "Current price",
+            "fr": "Prix actuel",
+            "de": "Aktueller Preis",
+            "es": "Precio actual"
+          }
+        },
+        {
+          "key": "average_price",
+          "type": "number",
+          "label": {
+            "en": "Average price today",
+            "fr": "Prix moyen du jour",
+            "de": "Tagesdurchschnittspreis",
+            "es": "Precio medio de hoy"
+          }
+        },
+        {
+          "key": "is_cheap",
+          "type": "boolean",
+          "label": {
+            "en": "Below today's average",
+            "fr": "Sous la moyenne du jour",
+            "de": "Unter dem Tagesdurchschnitt",
+            "es": "Por debajo de la media de hoy"
+          }
+        }
+      ]
+    },
+    {
+      "key": "find_cheapest_window",
+      "label": {
+        "en": "Find the cheapest period",
+        "fr": "Trouver la période la moins chère",
+        "de": "Günstigsten Zeitraum finden",
+        "es": "Encontrar el periodo más barato"
+      },
+      "description": {
+        "en": "Finds the cheapest run of hours still to come (today and tomorrow).",
+        "fr": "Trouve la plage d'heures la moins chère à venir (aujourd'hui et demain).",
+        "de": "Findet die günstigsten kommenden Stunden (heute und morgen).",
+        "es": "Encuentra el tramo de horas más barato por venir (hoy y mañana)."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "hours",
+          "type": "number",
+          "label": {
+            "en": "Duration (hours)",
+            "fr": "Durée (heures)",
+            "de": "Dauer (Stunden)",
+            "es": "Duración (horas)"
+          },
+          "required": true,
+          "default": 2,
+          "min": 1,
+          "max": 12
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "found",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Period found",
+            "fr": "Période trouvée",
+            "de": "Zeitraum gefunden",
+            "es": "Periodo encontrado"
+          }
+        },
+        {
+          "key": "start",
+          "type": "string",
+          "label": {
+            "en": "Start time (Swedish time)",
+            "fr": "Heure de début (heure suédoise)",
+            "de": "Startzeit (schwedische Zeit)",
+            "es": "Hora de inicio (hora sueca)"
+          }
+        },
+        {
+          "key": "starts_in_minutes",
+          "type": "number",
+          "label": {
+            "en": "Starts in (minutes)",
+            "fr": "Début dans (minutes)",
+            "de": "Beginnt in (Minuten)",
+            "es": "Comienza en (minutos)"
+          }
+        },
+        {
+          "key": "average_price",
+          "type": "number",
+          "label": {
+            "en": "Average price of the period",
+            "fr": "Prix moyen de la période",
+            "de": "Durchschnittspreis des Zeitraums",
+            "es": "Precio medio del periodo"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "spot_prices",
+      "label": {
+        "en": "Spot prices",
+        "fr": "Prix spot",
+        "de": "Spotpreise",
+        "es": "Precios spot"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Current price, level, daily average, cheapest and most expensive period.",
+        "fr": "Prix actuel, niveau, moyenne du jour, périodes la moins et la plus chère.",
+        "de": "Aktueller Preis, Niveau, Tagesmittel, günstigster und teuerster Zeitraum.",
+        "es": "Precio actual, nivel, media del día, periodos más barato y más caro."
+      },
+      "icon": "zap",
       "action_timeout_seconds": 15
     }
-  ]
+  ],
+  "countries": ["SE"]
 }
