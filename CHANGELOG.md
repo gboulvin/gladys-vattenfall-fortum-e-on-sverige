@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Vattenfall integration, created from the Gladys JavaScript template.
+- Swedish spot electricity prices (areas SE1 to SE4, SEK or EUR) read from the public Nord Pool day-ahead data of elprisetjustnu.se: one _Spot price_ device with the current, average, lowest and highest price of the day.
+- Scene triggers _Spot price changed_ and _Cheapest period of the day started_, scene actions _Refresh spot prices_ and _Find the cheapest period_, and a _Spot prices_ dashboard widget.
+- Manifest `countries` (Sweden), cloud transport, and descriptions in English, French, German and Spanish; documentation in the four languages and a new cover image.
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example.
 
 [Unreleased]: https://github.com/gboulvin/gladys-vattenfall-fortum-e-on-sverige/commits/main

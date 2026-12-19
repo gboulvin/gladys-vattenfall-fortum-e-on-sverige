@@ -1,6 +1,6 @@
 # Vattenfall
 
-Contrats spot suédois
+Swedish electricity spot prices (Vattenfall, Fortum, E.ON Sverige) for Gladys Assistant. Prices come from the public data of [elprisetjustnu.se](https://www.elprisetjustnu.se/elpris-api).
 
 _Intégration Vattenfall / Fortum / E.ON Sverige pour Gladys Assistant._
 
